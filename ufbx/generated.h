@@ -9484,7 +9484,7 @@ static PyObject *SubdivisionResult_from(ufbx_subdivision_result *data, Context *
     return (PyObject*)obj;
 }
 
-#define SLOT_COUNT_MESH 57
+#define SLOT_COUNT_MESH 58
 enum {
     SLOT_MESH__NAME,
     SLOT_MESH__PROPS,
@@ -9505,6 +9505,7 @@ enum {
     SLOT_MESH__FACE_MATERIAL,
     SLOT_MESH__FACE_GROUP,
     SLOT_MESH__FACE_HOLE,
+    SLOT_MESH__FACE_SMOOTHING_MASK,
     SLOT_MESH__EDGES,
     SLOT_MESH__EDGE_SMOOTHING,
     SLOT_MESH__EDGE_CREASE,
@@ -9725,6 +9726,15 @@ static PyObject *Mesh_get_face_hole(Mesh *self, void *closure) {
     if (!self->ctx->ok) return Context_error(self->ctx);
     slot = BoolList_from(self->data->face_hole, self->ctx);
     self->slots[SLOT_MESH__FACE_HOLE] = slot;
+    return Py_NewRef(slot);
+}
+
+static PyObject *Mesh_get_face_smoothing_mask(Mesh *self, void *closure) {
+    PyObject *slot = self->slots[SLOT_MESH__FACE_SMOOTHING_MASK];
+    if (slot) return Py_NewRef(slot);
+    if (!self->ctx->ok) return Context_error(self->ctx);
+    slot = Uint32List_from(self->data->face_smoothing_mask, self->ctx);
+    self->slots[SLOT_MESH__FACE_SMOOTHING_MASK] = slot;
     return Py_NewRef(slot);
 }
 
@@ -10112,6 +10122,7 @@ static PyGetSetDef Mesh_getset[] = {
     { "face_material", (getter)Mesh_get_face_material, NULL, "face_material" },
     { "face_group", (getter)Mesh_get_face_group, NULL, "face_group" },
     { "face_hole", (getter)Mesh_get_face_hole, NULL, "face_hole" },
+    { "face_smoothing_mask", (getter)Mesh_get_face_smoothing_mask, NULL, "face_smoothing_mask" },
     { "edges", (getter)Mesh_get_edges, NULL, "edges" },
     { "edge_smoothing", (getter)Mesh_get_edge_smoothing, NULL, "edge_smoothing" },
     { "edge_crease", (getter)Mesh_get_edge_crease, NULL, "edge_crease" },
