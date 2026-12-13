@@ -56,6 +56,7 @@ static PyObject *ErrorType_Enum;
 static PyObject *ProgressResult_Enum;
 static PyObject *IndexErrorHandling_Enum;
 static PyObject *UnicodeErrorHandling_Enum;
+static PyObject *NormalWeighting_Enum;
 static PyObject *BakedKeyFlags_Enum;
 static PyObject *EvaluateFlags_Enum;
 static PyObject *BakeStepHandling_Enum;
@@ -23170,6 +23171,11 @@ static int to_load_opts(ufbx_load_opts *dst, PyObject *src) {
         dst->generate_missing_normals = PyObject_IsTrue(value);
         if (PyErr_Occurred()) return -1;
     }
+    value = PyDict_GetItemString(src, "normal_weighting");
+    if (value) {
+        dst->normal_weighting = (ufbx_normal_weighting)PyLong_AsLong(value);
+        if (PyErr_Occurred()) return -1;
+    }
     value = PyDict_GetItemString(src, "open_main_file_with_default");
     if (value) {
         dst->open_main_file_with_default = PyObject_IsTrue(value);
@@ -23404,6 +23410,11 @@ static int to_evaluate_opts(ufbx_evaluate_opts *dst, PyObject *src) {
     value = PyDict_GetItemString(src, "load_external_files");
     if (value) {
         dst->load_external_files = PyObject_IsTrue(value);
+        if (PyErr_Occurred()) return -1;
+    }
+    value = PyDict_GetItemString(src, "normal_weighting");
+    if (value) {
+        dst->normal_weighting = (ufbx_normal_weighting)PyLong_AsLong(value);
         if (PyErr_Occurred()) return -1;
     }
     return 0;
@@ -26321,6 +26332,7 @@ static ExternalType enum_types[] = {
     { &ProgressResult_Enum, "ProgressResult" },
     { &IndexErrorHandling_Enum, "IndexErrorHandling" },
     { &UnicodeErrorHandling_Enum, "UnicodeErrorHandling" },
+    { &NormalWeighting_Enum, "NormalWeighting" },
     { &BakedKeyFlags_Enum, "BakedKeyFlags" },
     { &EvaluateFlags_Enum, "EvaluateFlags" },
     { &BakeStepHandling_Enum, "BakeStepHandling" },

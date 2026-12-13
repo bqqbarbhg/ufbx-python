@@ -590,6 +590,12 @@ class UnicodeErrorHandling(IntEnum):
     ABORT_LOADING = 4
     UNSAFE_IGNORE = 5
 
+class NormalWeighting(IntEnum):
+    AREA = 0
+    ANGLE = 1
+    ANGLE_AND_AREA = 2
+    UNIFORM = 3
+
 class BakedKeyFlags(IntFlag):
     STEP_LEFT = 0x1
     STEP_RIGHT = 0x2
@@ -720,6 +726,7 @@ class LoadOpts(TypedDict, total=False):
     allow_missing_vertex_position: bool
     allow_empty_faces: bool
     generate_missing_normals: bool
+    normal_weighting: NormalWeighting
     open_main_file_with_default: bool
     path_separator: int
     node_depth_limit: int
@@ -768,6 +775,7 @@ class EvaluateOpts(TypedDict, total=False):
     evaluate_caches: bool
     evaluate_flags: int
     load_external_files: bool
+    normal_weighting: NormalWeighting
 
 class PropOverrideDesc(TypedDict, total=False):
     element_id: int
@@ -805,11 +813,13 @@ class TessellateSurfaceOpts(TypedDict, total=False):
     span_subdivision_u: int
     span_subdivision_v: int
     skip_mesh_parts: bool
+    normal_weighting: NormalWeighting
 
 class SubdivideOpts(TypedDict, total=False):
     boundary: SubdivisionBoundary
     uv_boundary: SubdivisionBoundary
     ignore_normals: bool
+    normal_weighting: NormalWeighting
     interpolate_normals: bool
     interpolate_tangents: bool
     evaluate_source_vertices: bool
