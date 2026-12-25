@@ -165,6 +165,11 @@ context_types = {
     "ufbx_geometry_cache": "cache",
 }
 
+gil_release_funcs = [
+    "ufbx_load_memory",
+    "ufbx_load_file_len",
+]
+
 @dataclass
 class BufferSpec:
     prim_type: str
@@ -1460,14 +1465,31 @@ def emit_func(pf: PythonFunc, method: Optional[PythonMethod] = None):
         if arg.pre:
             emit_lines(arg.pre)
 
+    release_gil = pf.ir.name in gil_release_funcs
+
     ret_pt = None
     arg_str = ", ".join(arg_list)
     if pf.ir.return_type != "void":
         ret_pt = py_types[pf.ir.return_type]
         name = ret_pt.ir.key
-        emit(f"{name} ret = {pf.ir.name}({arg_str});")
+        if release_gil:
+            emit_lines(f"""
+                {name} ret;
+                Py_BEGIN_ALLOW_THREADS
+                ret = {pf.ir.name}({arg_str});
+                Py_END_ALLOW_THREADS
+            """)
+        else:
+            emit(f"{name} ret = {pf.ir.name}({arg_str});")
     else:
-        emit(f"{pf.ir.name}({arg_str});")
+        if release_gil:
+            emit_lines(f"""
+                Py_BEGIN_ALLOW_THREADS
+                {pf.ir.name}({arg_str});
+                Py_END_ALLOW_THREADS
+            """)
+        else:
+            emit(f"{pf.ir.name}({arg_str});")
 
     for arg in args:
         if arg.post:
