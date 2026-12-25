@@ -91,8 +91,9 @@ static int Context_clear(Context *self)
 
 static void Context_dealloc(Context *self)
 {
+	PyObject_GC_UnTrack(self);
 	Context_free(self);
-	Py_DECREF(self->name);
+	Py_CLEAR(self->name);
 
 	Py_TYPE(self)->tp_free((PyObject*)self);
 }
