@@ -54,7 +54,7 @@ static bool Context_free(Context *self)
 
 		Element_clear_slots(obj);
 
-		Py_SETREF(self->elements[i], Py_NewRef(Py_None));
+		Py_CLEAR(self->elements[i]);
 	}
 
 	ufbx_free_scene(self->scene);
@@ -63,6 +63,8 @@ static bool Context_free(Context *self)
 	ufbx_free_geometry_cache(self->cache);
 
 	free(self->elements);
+	self->elements = NULL;
+	self->num_elements = 0;
 
 	self->scene = NULL;
 	self->anim = NULL;
@@ -279,11 +281,11 @@ static PyObject* Element_from(void *p_elem, Context *ctx)
 
     ufbx_element *elem = (ufbx_element*)p_elem;
     PyObject **p_existing = &ctx->elements[elem->element_id];
-    if (*p_existing) return *p_existing;
-
-    PyObject *obj = Element_create(elem, ctx);
-    *p_existing = obj;
-    return obj;
+    if (!*p_existing) {
+        *p_existing = Element_create(elem, ctx);
+        if (!*p_existing) return NULL;
+    }
+    return Py_NewRef(*p_existing);
 }
 
 static PyObject* Scene_create(ufbx_scene *scene);
