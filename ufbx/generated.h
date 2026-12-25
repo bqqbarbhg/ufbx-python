@@ -23624,7 +23624,10 @@ static PyObject *mod_load_memory(PyObject *self, PyObject *args, PyObject *kwarg
     if (to_load_opts(&opts, kwargs) < 0) {
         return NULL;
     }
-    ufbx_scene* ret = ufbx_load_memory(data, (size_t)data_len, &opts, &error);
+    ufbx_scene* ret;
+    Py_BEGIN_ALLOW_THREADS
+    ret = ufbx_load_memory(data, (size_t)data_len, &opts, &error);
+    Py_END_ALLOW_THREADS
     if (error.type != UFBX_ERROR_NONE) {
         return UfbxError_raise(&error);
     }
@@ -23642,7 +23645,10 @@ static PyObject *mod_load_file(PyObject *self, PyObject *args, PyObject *kwargs)
     if (to_load_opts(&opts, kwargs) < 0) {
         return NULL;
     }
-    ufbx_scene* ret = ufbx_load_file_len(filename, (size_t)filename_len, &opts, &error);
+    ufbx_scene* ret;
+    Py_BEGIN_ALLOW_THREADS
+    ret = ufbx_load_file_len(filename, (size_t)filename_len, &opts, &error);
+    Py_END_ALLOW_THREADS
     if (error.type != UFBX_ERROR_NONE) {
         return UfbxError_raise(&error);
     }
