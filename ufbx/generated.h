@@ -220,7 +220,6 @@ static int BoolList_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void BoolList_releasebuffer(PyObject *exporter, Py_buffer *view) {
     BoolList *self = (BoolList*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs BoolList_Buffer = {
@@ -392,7 +391,6 @@ static int RealList_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void RealList_releasebuffer(PyObject *exporter, Py_buffer *view) {
     RealList *self = (RealList*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs RealList_Buffer = {
@@ -500,7 +498,6 @@ static int Vec2List_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void Vec2List_releasebuffer(PyObject *exporter, Py_buffer *view) {
     Vec2List *self = (Vec2List*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs Vec2List_Buffer = {
@@ -609,7 +606,6 @@ static int Vec3List_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void Vec3List_releasebuffer(PyObject *exporter, Py_buffer *view) {
     Vec3List *self = (Vec3List*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs Vec3List_Buffer = {
@@ -718,7 +714,6 @@ static int Vec4List_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void Vec4List_releasebuffer(PyObject *exporter, Py_buffer *view) {
     Vec4List *self = (Vec4List*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs Vec4List_Buffer = {
@@ -891,7 +886,6 @@ static int Int32List_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void Int32List_releasebuffer(PyObject *exporter, Py_buffer *view) {
     Int32List *self = (Int32List*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs Int32List_Buffer = {
@@ -4391,7 +4385,6 @@ static int EdgeList_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void EdgeList_releasebuffer(PyObject *exporter, Py_buffer *view) {
     EdgeList *self = (EdgeList*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs EdgeList_Buffer = {
@@ -4500,7 +4493,6 @@ static int FaceList_getbuffer(PyObject *exporter, Py_buffer *view, int flags) {
 static void FaceList_releasebuffer(PyObject *exporter, Py_buffer *view) {
     FaceList *self = (FaceList*)exporter;
     self->ctx->buffer_refs--;
-    Py_DECREF(self);
 }
 
 static PyBufferProcs FaceList_Buffer = {

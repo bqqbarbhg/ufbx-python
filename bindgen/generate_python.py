@@ -796,7 +796,6 @@ def emit_list(ps: PythonStruct):
             static void {ps.name}_releasebuffer(PyObject *exporter, Py_buffer *view) {{
                 {ps.name} *self = ({ps.name}*)exporter;
                 self->ctx->buffer_refs--;
-                Py_DECREF(self);
             }}
         """)
 
